@@ -176,8 +176,8 @@ export const UpdateUser = ({update}) => {
                     <label for="status">User Type</label><br/>
                     <select id="type" onChange={e => setType(e.target.value)} value={type} className="custom-select" name="type">
                         <option className="form-control" id="type_1" value="type_1">Free user</option>
-                        <option className="form-control" id="type_2" value="type_2">Reseller</option>
-                        <option className="form-control" id="type_3" value="type_3">Vendor</option>
+{/*                         <option className="form-control" id="type_2" value="type_2">Reseller</option> */}
+                        <option className="form-control" id="type_3" value="type_3">API</option>
                         <option className="form-control" id="type_4" value="type_4">API Special</option>
                         <option className="form-control" id="type_5" value="type_5">Agent</option>
                         <option className="form-control" id="type_6" value="type_6">Mega Agent</option>
@@ -429,13 +429,13 @@ export const UpdatePlan = ({update, updateData}) => {
                     <input onChange={e => setUser1_price(e.target.value)} value={user1_price} className="form-control" type="number" />
                 </div>
 
-                <div className="col-sm-4">
-                    <label htmlFor="user2price">Reseller price:</label>
-                    <input className="form-control" type="number" onChange={e => setUser2_price(e.target.value)} value={user2_price}  />
-                </div>
+               <div className="col-sm-4">
+                    <label htmlFor="user6price">Mega Agent price:</label>
+                    <input className="form-control" type="number" onChange={e => setUser6_price(e.target.value)} value={user6_price} />
+               </div>
 
                 <div className="col-sm-4">
-                    <label htmlFor="user3price">Vendor price:</label>
+                    <label htmlFor="user3price">API price:</label>
                     <input className="form-control" type="number" onChange={e => setUser3_price(e.target.value)} value={user3_price}  />
                 </div>
             </div>
@@ -451,10 +451,11 @@ export const UpdatePlan = ({update, updateData}) => {
                     <input className="form-control" type="number" onChange={e => setUser5_price(e.target.value)} value={user5_price}  />
                 </div>
 
-                <div className="col-sm-4">
-                    <label htmlFor="user6price">Mega Agent price:</label>
-                    <input className="form-control" type="number" onChange={e => setUser6_price(e.target.value)} value={user6_price} />
+                 <div className="col-sm-4">
+                    <label htmlFor="user2price">Dev commission:</label>
+                    <input className="form-control" type="number" onChange={e => setUser2_price(e.target.value)} value={user2_price}  />
                 </div>
+
             </div>
 
             <div className="form-row mb-2">

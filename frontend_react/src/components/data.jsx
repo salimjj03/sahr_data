@@ -226,25 +226,26 @@ export default function AddPlan(){
                             </div>
 
                             <div className="col-sm-4">
-                                <label htmlFor="user2price">Reseller price:</label>
+                                <label htmlFor="user6price">Mega Agent price:</label>
                                 <input
-                                onChange={e => setUser2_price(e.target.value)}
+                                onChange={e => setUser6_price(e.target.value)}
                                 className="form-control"
                                 type="number"
-                                id="user2price"
-                                name="user2_price"
-                                required placeholder="Reseller price" />
+                                id="user6price"
+                                name="user6_price"
+                                required placeholder="Mega Agent price" />
                             </div>
 
                             <div className="col-sm-4">
-                                <label htmlFor="user3price">Vendor price:</label>
+                                <label htmlFor="user3price">API price:</label>
                                 <input
                                 onChange={e => setUser3_price(e.target.value)}
                                 className="form-control"
                                 type="number"
                                 id="user3price"
-                                required placeholder="Vendor price" />
+                                required placeholder="API price" />
                             </div>
+
                         </div>
 
                         <div className="form-row mb-2">
@@ -269,14 +270,14 @@ export default function AddPlan(){
                             </div>
 
                             <div className="col-sm-4">
-                                <label htmlFor="user6price">Mega Agent price:</label>
+                                <label htmlFor="user2price">Dev commission:</label>
                                 <input
-                                onChange={e => setUser6_price(e.target.value)}
+                                onChange={e => setUser2_price(e.target.value)}
                                 className="form-control"
                                 type="number"
-                                id="user6price"
-                                name="user6_price"
-                                required placeholder="Mega Agent price" />
+                                id="user2price"
+                                name="user2_price"
+                                required placeholder="Dev commission" />
                             </div>
                         </div>
 

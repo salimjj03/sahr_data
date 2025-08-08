@@ -177,12 +177,12 @@ const Transaction = () => {
                 <View className="bg-white w-[95%] p-4  rounded-lg">
                     <View className="justify-between">
                         <Text className="font-psemibold mb-2">API response</Text>
-                   { transaction?.rtr && (
+                   { transaction?.details && (
                     <TouchableOpacity
                         className="flex-row gap-5"
-                        onPress={ () => handleCopy(transaction?.rtr) }
+                        onPress={ () => handleCopy(transaction?.details) }
                     >
-                      <Text className="font-pregular">{transaction?.rtr}</Text>
+                      <Text className="font-pregular">{transaction?.details}</Text>
                       <FontAwesome6 name="copy" size={24} color="" />
                     </TouchableOpacity>
                     )}

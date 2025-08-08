@@ -19,6 +19,7 @@ function Transactions() {
         {Header: "After", accessor: "amount_after"},
         {Header: "Date", accessor: "t_date"},
         {Header: "Status", accessor: "status"},
+        {Header: "API response", accessor: "details"},
         {Header: "reference", accessor: "ref"}
         ]
 

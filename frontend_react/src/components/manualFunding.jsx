@@ -63,7 +63,7 @@ function ManualFunding({ status }) {
 
   return (<>
 
-      { JSON.parse(localStorage.getItem("data"))?.user_name == "admin@sphericalsub" && (
+{/*       { JSON.parse(localStorage.getItem("data"))?.user_name == "admin@sphericalsub" && ( */}
       <>
       {isConfirm && (
           <ConfirmAlert
@@ -159,7 +159,7 @@ function ManualFunding({ status }) {
       }
   />
   </>
-  )}
+{/*   )} */}
   </>);
 }
 

@@ -83,18 +83,20 @@ from modules.api import Api
 #print(Db.db_session.query(Admin).all())
 #print(Db.db_session.query(User).where(User.user_name == "feey").first())
 #print(Db.db_session.query(Transaction).all())
-
+#
 api_data = {
-    "network_id": 2,
+    "network_id": "3",
     "phone": "09020934923",
-    "plan_id": "101",
+    "plan_id": "2276",
 }
-url = "http://192.168.62.219:5000/v2/data"
+url = "https://alwayscloud.ng/api/v1/data"
 headers = {
-    "Authorization": "Bearer 7729345147a84e9cbc6d3b61eff5bbd9",
+    "Authorization": "Bearer 8a7e9b8f67e37c4a9df9d7b1ff87dd635e7287d21cbab3e5c270c6dd3c319713",
     "Content-Type": "application/json"
 }
 
 res = requests.post(url, json=api_data, headers=headers)
 print(res.status_code)
 print(res.json())
+
+# Transaction.delete_past_transactions()

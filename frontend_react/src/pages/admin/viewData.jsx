@@ -25,11 +25,11 @@ function ViewData() {
         {Header: "Plan Name", accessor: "plan_name"},
         {Header: "Status", accessor: "status"},
         {Header: "Free User", accessor: "user1_price"},
-        {Header: "Reseller:", accessor: "user2_price"},
-        {Header: "Vendor", accessor: "user3_price"},
+        {Header: "Mega Agent", accessor: "user6_price"},
+        {Header: "API", accessor: "user3_price"},
         {Header: "API special", accessor: "user4_price"},
         {Header: "Agent", accessor: "user5_price"},
-        {Header: "Mega Agent", accessor: "user6_price"},
+        {Header: "Dev commission", accessor: "user2_price"},
         {Header: "Validity Days", accessor: "validity_days"},
         {Header: "Commission", accessor: "commission"}
         ]

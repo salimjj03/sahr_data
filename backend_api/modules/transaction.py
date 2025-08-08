@@ -5,7 +5,7 @@ plan size modules
 
 from sqlalchemy import Column, String, Integer, Numeric, DateTime, Text
 from modules.base import DB_base, Base
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 class Transaction(DB_base):
@@ -53,6 +53,26 @@ class Transaction(DB_base):
         """
 
         return Base.to_dict(self)
+
+
+    @classmethod
+    def delete_past_transactions(cls):
+        """
+
+        """
+
+        from modules.engine.db import Db
+
+        try:
+            seven_days_ago = datetime.utcnow() - timedelta(days=7)
+            recent_records = Db.db_session.query(cls).filter(
+                cls.t_date < seven_days_ago
+            ).delete(synchronize_session=False)
+            Db.db_session.commit()
+            print("success deleting transactions")
+        except:
+            print("error deleting transactions")
+
 
     def __str__(self):
         """

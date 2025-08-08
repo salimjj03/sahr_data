@@ -285,370 +285,356 @@ function AdminSummary() {
 
 
 
-{/*             <div className="d-flex justify-content-center flex-column align-items-center"> */}
-            <h5
-                className="text-left ml-4 my-3"
-                style={{
-                    fontFamily: "Roboto, sans-serif",
-                    fontWeight: "600",
-                    color: "#374151",
-                    width: "95%"
-                    //marginBottom: "20px",
-                }}
-            >
-                Api wallet summary
-            </h5>
-            <div className="row d-flex justify-content-around  align-items-center p-4 mb-4" style={{borderRadius: "10px", width: "93%", backgroundColor: "#FFA500" }}>
-{/*                <div className="row  bg-secondary" > */}
-                <div
-                    className="col-md-5 text-white mb-4"
-                    style={{ height: "200px", borderRadius: "10px", fontFamily: "Roboto, sans-serif", transition: "0.3s" }}
-                >
-                    <div className="row w-100 " style={{ height: "auto" }}>
-                        <div className="col-sm-12 d-flex flex-column pt-3" style={{ height: 200 }}>
-                            <p className="mb-5" style={{ fontSize: "18px", fontWeight: "500" }}>
-                                <span className="">{apiInfo?.username?.toUpperCase()}</span>
-                                <br /><span style={{ fontSize: "15px"}}>Wallet Balance</span>
-                            </p>
-                            {loading ? (
-                                <p>Loading...</p>
-                            ) : error ? (
-                                <p className="text-danger">Error loading data!</p>
-                            ) : (
-                                <p style={{ fontSize: "45px", fontWeight: "700" }}>{handleAmount(apiInfo?.bal)}</p>
-                            )}
-                        </div>
+{/*             <h5 */}
+{/*                 className="text-left ml-4 my-3" */}
+{/*                 style={{ */}
+{/*                     fontFamily: "Roboto, sans-serif", */}
+{/*                     fontWeight: "600", */}
+{/*                     color: "#374151", */}
+{/*                     width: "95%" */}
+{/*                     //marginBottom: "20px", */}
+{/*                 }} */}
+{/*             > */}
+{/*                 Api wallet summary */}
+{/*             </h5> */}
+{/*             <div className="row d-flex justify-content-around  align-items-center p-4 mb-4" style={{borderRadius: "10px", width: "93%", backgroundColor: "#FFA500" }}> */}
 
-{/*                         <div className="d-flex justify-content-between col-sm-12 p-3"> */}
-{/*                             <a */}
-{/*                                 className="text-white" */}
-{/*                                 href="/admin/transactions" */}
-{/*                                 style={{ fontSize: "16px", textDecoration: "none" }} */}
-{/*                             > */}
-{/*                                 <span> */}
-{/*                                     <BsFileEarmarkTextFill /> */}
-{/*                                 </span>{" "} */}
-{/*                                 Transaction History */}
-{/*                             </a> */}
+{/*                 <div */}
+{/*                     className="col-md-5 text-white mb-4" */}
+{/*                     style={{ height: "200px", borderRadius: "10px", fontFamily: "Roboto, sans-serif", transition: "0.3s" }} */}
+{/*                 > */}
+{/*                     <div className="row w-100 " style={{ height: "auto" }}> */}
+{/*                         <div className="col-sm-12 d-flex flex-column pt-3" style={{ height: 200 }}> */}
+{/*                             <p className="mb-5" style={{ fontSize: "18px", fontWeight: "500" }}> */}
+{/*                                 <span className="">{apiInfo?.username?.toUpperCase()}</span> */}
+{/*                                 <br /><span style={{ fontSize: "15px"}}>Wallet Balance</span> */}
+{/*                             </p> */}
+{/*                             {loading ? ( */}
+{/*                                 <p>Loading...</p> */}
+{/*                             ) : error ? ( */}
+{/*                                 <p className="text-danger">Error loading data!</p> */}
+{/*                             ) : ( */}
+{/*                                 <p style={{ fontSize: "45px", fontWeight: "700" }}>{handleAmount(apiInfo?.bal)}</p> */}
+{/*                             )} */}
 {/*                         </div> */}
-                    </div>
-                </div>
 
-                <div
-                    className="col-md-5 shadow m-2"
-                    style={{
-                        minHeight: "200px",
-//                          backgroundColor: "#db2777",
-                        borderRadius: "10px",
-                        fontFamily: "Roboto, sans-serif",
-                        transition: "0.3s",
-                    }}
-                >
-                    <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}>
-                        <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center">
-                            <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}>
-                                MTN SME BUNDLE
-                            </div>
-                            <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg">
-                                {loading ? (
-                                    <span className="spinner-border spinner-border-sm text-secondary"> </span>
-                                ) : error ? (
-                                    <span className="text-danger text-center">Error Loading Data!</span>
-                                ) : (
-                                    <div className="" style={{ fontSize: "20px", fontWeight: "600" }}>
-                                        <b>{toLocal(apiInfo?.mtn_sme_bundle)}</b>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+{/*                     </div> */}
+{/*                 </div> */}
 
-                        {!error && (
-                            <div
-                                className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4"
-//                                 style={{ height: "150px" }}
-                            >
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Total</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(apiInfo?.mtn_sme_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                 <div */}
+{/*                     className="col-md-5 shadow m-2" */}
+{/*                     style={{ */}
+{/*                         minHeight: "200px", */}
+{/*                         borderRadius: "10px", */}
+{/*                         fontFamily: "Roboto, sans-serif", */}
+{/*                         transition: "0.3s", */}
+{/*                     }} */}
+{/*                 > */}
+{/*                     <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}> */}
+{/*                         <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center"> */}
+{/*                             <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}> */}
+{/*                                 MTN SME BUNDLE */}
+{/*                             </div> */}
+{/*                             <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg"> */}
+{/*                                 {loading ? ( */}
+{/*                                     <span className="spinner-border spinner-border-sm text-secondary"> </span> */}
+{/*                                 ) : error ? ( */}
+{/*                                     <span className="text-danger text-center">Error Loading Data!</span> */}
+{/*                                 ) : ( */}
+{/*                                     <div className="" style={{ fontSize: "20px", fontWeight: "600" }}> */}
+{/*                                         <b>{toLocal(apiInfo?.mtn_sme_bundle)}</b> */}
+{/*                                     </div> */}
+{/*                                 )} */}
+{/*                             </div> */}
+{/*                         </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Sell</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(bundleSummary?.mtn_sme_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                         {!error && ( */}
+{/*                             <div */}
+{/*                                 className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4" */}
+{/* //                                 style={{ height: "150px" }} */}
+{/*                             > */}
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Total</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(apiInfo?.mtn_sme_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Available</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(availableMtnSme)}</b>
-                                    </p>
-                                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Sell</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(bundleSummary?.mtn_sme_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                            </div>
-                        )}
-                    </div>
-                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Available</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(availableMtnSme)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                <div
-                    className="col-md-5 shadow m-2"
-                    style={{
-                        minHeight: "200px",
-//                          backgroundColor: "#db2777",
-                        borderRadius: "10px",
-                        fontFamily: "Roboto, sans-serif",
-                        transition: "0.3s",
-                    }}
-                >
-                    <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}>
-                        <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center">
-                            <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}>
-                                MTN CG BUNDLE
-                            </div>
-                            <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg">
-                                {loading ? (
-                                    <span className="spinner-border spinner-border-sm text-secondary"> </span>
-                                ) : error ? (
-                                    <span className="text-danger text-center">Error Loading Data!</span>
-                                ) : (
-                                    <div className="" style={{ fontSize: "20px", fontWeight: "600" }}>
-                                        <b>{toLocal(apiInfo?.mtn_cg_bundle)}</b>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+{/*                             </div> */}
+{/*                         )} */}
+{/*                     </div> */}
+{/*                 </div> */}
 
-                        {!error && (
-                            <div
-                                className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4"
-//                                 style={{ height: "150px" }}
-                            >
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Total</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(apiInfo?.mtn_cg_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                 <div */}
+{/*                     className="col-md-5 shadow m-2" */}
+{/*                     style={{ */}
+{/*                         minHeight: "200px", */}
+{/* //                          backgroundColor: "#db2777", */}
+{/*                         borderRadius: "10px", */}
+{/*                         fontFamily: "Roboto, sans-serif", */}
+{/*                         transition: "0.3s", */}
+{/*                     }} */}
+{/*                 > */}
+{/*                     <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}> */}
+{/*                         <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center"> */}
+{/*                             <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}> */}
+{/*                                 MTN CG BUNDLE */}
+{/*                             </div> */}
+{/*                             <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg"> */}
+{/*                                 {loading ? ( */}
+{/*                                     <span className="spinner-border spinner-border-sm text-secondary"> </span> */}
+{/*                                 ) : error ? ( */}
+{/*                                     <span className="text-danger text-center">Error Loading Data!</span> */}
+{/*                                 ) : ( */}
+{/*                                     <div className="" style={{ fontSize: "20px", fontWeight: "600" }}> */}
+{/*                                         <b>{toLocal(apiInfo?.mtn_cg_bundle)}</b> */}
+{/*                                     </div> */}
+{/*                                 )} */}
+{/*                             </div> */}
+{/*                         </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Sell</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(bundleSummary?.mtn_cg_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                         {!error && ( */}
+{/*                             <div */}
+{/*                                 className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4" */}
+{/* //                                 style={{ height: "150px" }} */}
+{/*                             > */}
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Total</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(apiInfo?.mtn_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Available</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(availableMtnCg)}</b>
-                                    </p>
-                                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Sell</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(bundleSummary?.mtn_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                            </div>
-                        )}
-                    </div>
-                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Available</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(availableMtnCg)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-
-                <div
-                    className="col-md-5 shadow m-2"
-                    style={{
-                        minHeight: "200px",
-//                          backgroundColor: "#db2777",
-                        borderRadius: "10px",
-                        fontFamily: "Roboto, sans-serif",
-                        transition: "0.3s",
-                    }}
-                >
-                    <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}>
-                        <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center">
-                            <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}>
-                                AIRTEL CG BUNDLE
-                            </div>
-                            <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg">
-                                {loading ? (
-                                    <span className="spinner-border spinner-border-sm text-secondary"> </span>
-                                ) : error ? (
-                                    <span className="text-danger text-center">Error Loading Data!</span>
-                                ) : (
-                                    <div className="" style={{ fontSize: "20px", fontWeight: "600" }}>
-                                        <b>{toLocal(apiInfo?.airtel_cg_bundle)}</b>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {!error && (
-                            <div
-                                className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4"
-//                                 style={{ height: "150px" }}
-                            >
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Total</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(apiInfo?.airtel_cg_bundle)}</b>
-                                    </p>
-                                </div>
-
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Sell</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(bundleSummary?.airtel_cg_bundle)}</b>
-                                    </p>
-                                </div>
-
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Available</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(availableAirtelCg)}</b>
-                                    </p>
-                                </div>
-
-                            </div>
-                        )}
-                    </div>
-                </div>
+{/*                             </div> */}
+{/*                         )} */}
+{/*                     </div> */}
+{/*                 </div> */}
 
 
-                <div
-                    className="col-md-5 shadow m-2"
-                    style={{
-                        minHeight: "200px",
-//                          backgroundColor: "#db2777",
-                        borderRadius: "10px",
-                        fontFamily: "Roboto, sans-serif",
-                        transition: "0.3s",
-                    }}
-                >
-                    <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}>
-                        <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center">
-                            <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}>
-                                GLO CG BUNDLE
-                            </div>
-                            <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg">
-                                {loading ? (
-                                    <span className="spinner-border spinner-border-sm text-secondary"> </span>
-                                ) : error ? (
-                                    <span className="text-danger text-center">Error Loading Data!</span>
-                                ) : (
-                                    <div className="" style={{ fontSize: "20px", fontWeight: "600" }}>
-                                        <b>{toLocal(apiInfo?.glo_cg_bundle)}</b>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+{/*                 <div */}
+{/*                     className="col-md-5 shadow m-2" */}
+{/*                     style={{ */}
+{/*                         minHeight: "200px", */}
+{/* //                          backgroundColor: "#db2777", */}
+{/*                         borderRadius: "10px", */}
+{/*                         fontFamily: "Roboto, sans-serif", */}
+{/*                         transition: "0.3s", */}
+{/*                     }} */}
+{/*                 > */}
+{/*                     <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}> */}
+{/*                         <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center"> */}
+{/*                             <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}> */}
+{/*                                 AIRTEL CG BUNDLE */}
+{/*                             </div> */}
+{/*                             <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg"> */}
+{/*                                 {loading ? ( */}
+{/*                                     <span className="spinner-border spinner-border-sm text-secondary"> </span> */}
+{/*                                 ) : error ? ( */}
+{/*                                     <span className="text-danger text-center">Error Loading Data!</span> */}
+{/*                                 ) : ( */}
+{/*                                     <div className="" style={{ fontSize: "20px", fontWeight: "600" }}> */}
+{/*                                         <b>{toLocal(apiInfo?.airtel_cg_bundle)}</b> */}
+{/*                                     </div> */}
+{/*                                 )} */}
+{/*                             </div> */}
+{/*                         </div> */}
 
-                        {!error && (
-                            <div
-                                className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4"
-//                                 style={{ height: "150px" }}
-                            >
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Total</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(apiInfo?.glo_cg_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                         {!error && ( */}
+{/*                             <div */}
+{/*                                 className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4" */}
+{/* //                                 style={{ height: "150px" }} */}
+{/*                             > */}
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Total</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(apiInfo?.airtel_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Sell</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(bundleSummary?.glo_cg_bundle)}</b>
-                                    </p>
-                                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Sell</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(bundleSummary?.airtel_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Available</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(availableGloCg)}</b>
-                                    </p>
-                                </div>
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Available</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(availableAirtelCg)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
 
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                <div
-                    className="col-md-5 shadow m-2"
-                    style={{
-                        minHeight: "200px",
-//                          backgroundColor: "#db2777",
-                        borderRadius: "10px",
-                        fontFamily: "Roboto, sans-serif",
-                        transition: "0.3s",
-                    }}
-                >
-                    <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}>
-                        <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center">
-                            <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}>
-                                9MOBILE CG BUNDLE
-                            </div>
-                            <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg">
-                                {loading ? (
-                                    <span className="spinner-border spinner-border-sm text-secondary"> </span>
-                                ) : error ? (
-                                    <span className="text-danger text-center">Error Loading Data!</span>
-                                ) : (
-                                    <div className="" style={{ fontSize: "20px", fontWeight: "600" }}>
-                                        <b>{toLocal(apiInfo?.mobile_cg_bundle)}</b>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {!error && (
-                            <div
-                                className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4"
-//                                 style={{ height: "150px" }}
-                            >
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Total</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(apiInfo?.mobile_cg_bundle)}</b>
-                                    </p>
-                                </div>
-
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Sell</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(bundleSummary?.mobile_cg_bundle)}</b>
-                                    </p>
-                                </div>
-
-                                <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}>
-                                    <p className="">Available</p>
-                                    <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }}
-                                    >
-                                        <b>{toLocalB(availableMobileCg)}</b>
-                                    </p>
-                                </div>
-
-                            </div>
-                        )}
-                    </div>
-                </div>
+{/*                             </div> */}
+{/*                         )} */}
+{/*                     </div> */}
+{/*                 </div> */}
 
 
+{/*                 <div */}
+{/*                     className="col-md-5 shadow m-2" */}
+{/*                     style={{ */}
+{/*                         minHeight: "200px", */}
+{/* //                          backgroundColor: "#db2777", */}
+{/*                         borderRadius: "10px", */}
+{/*                         fontFamily: "Roboto, sans-serif", */}
+{/*                         transition: "0.3s", */}
+{/*                     }} */}
+{/*                 > */}
+{/*                     <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}> */}
+{/*                         <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center"> */}
+{/*                             <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}> */}
+{/*                                 GLO CG BUNDLE */}
+{/*                             </div> */}
+{/*                             <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg"> */}
+{/*                                 {loading ? ( */}
+{/*                                     <span className="spinner-border spinner-border-sm text-secondary"> </span> */}
+{/*                                 ) : error ? ( */}
+{/*                                     <span className="text-danger text-center">Error Loading Data!</span> */}
+{/*                                 ) : ( */}
+{/*                                     <div className="" style={{ fontSize: "20px", fontWeight: "600" }}> */}
+{/*                                         <b>{toLocal(apiInfo?.glo_cg_bundle)}</b> */}
+{/*                                     </div> */}
+{/*                                 )} */}
+{/*                             </div> */}
+{/*                         </div> */}
 
-            </div>
+{/*                         {!error && ( */}
+{/*                             <div */}
+{/*                                 className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4" */}
+{/* //                                 style={{ height: "150px" }} */}
+{/*                             > */}
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Total</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(apiInfo?.glo_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Sell</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(bundleSummary?.glo_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Available</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(availableGloCg)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                             </div> */}
+{/*                         )} */}
+{/*                     </div> */}
+{/*                 </div> */}
+
+{/*                 <div */}
+{/*                     className="col-md-5 shadow m-2" */}
+{/*                     style={{ */}
+{/*                         minHeight: "200px", */}
+{/* //                          backgroundColor: "#db2777", */}
+{/*                         borderRadius: "10px", */}
+{/*                         fontFamily: "Roboto, sans-serif", */}
+{/*                         transition: "0.3s", */}
+{/*                     }} */}
+{/*                 > */}
+{/*                     <div className="row d-flex justify-content-around align-items-center" style={{ minHeight: "200px" }}> */}
+{/*                         <div className="d-flex flex-column align-items-center col-sm-5 justify-content-center"> */}
+{/*                             <div className="fw-semibold text-white my-2" style={{ fontSize: "15px", fontWeight: "500" }}> */}
+{/*                                 9MOBILE CG BUNDLE */}
+{/*                             </div> */}
+{/*                             <div className="d-flex circle rounded-circle border-left border-primary bg-white shadow-lg"> */}
+{/*                                 {loading ? ( */}
+{/*                                     <span className="spinner-border spinner-border-sm text-secondary"> </span> */}
+{/*                                 ) : error ? ( */}
+{/*                                     <span className="text-danger text-center">Error Loading Data!</span> */}
+{/*                                 ) : ( */}
+{/*                                     <div className="" style={{ fontSize: "20px", fontWeight: "600" }}> */}
+{/*                                         <b>{toLocal(apiInfo?.mobile_cg_bundle)}</b> */}
+{/*                                     </div> */}
+{/*                                 )} */}
+{/*                             </div> */}
+{/*                         </div> */}
+
+{/*                         {!error && ( */}
+{/*                             <div */}
+{/*                                 className="d-flex flex-column align-items-center col-sm-7 justify-content-center p-4" */}
+{/* //                                 style={{ height: "150px" }} */}
+{/*                             > */}
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Total</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(apiInfo?.mobile_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Sell</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(bundleSummary?.mobile_cg_bundle)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                                 <div className="d-flex align-items-center justify-content-between w-100 text-white" style={{height: 60, fontSize: "16px", fontWeight: "" }}> */}
+{/*                                     <p className="">Available</p> */}
+{/*                                     <p className="text-white" style={{ fontSize: "16px", fontWeight: "" }} */}
+{/*                                     > */}
+{/*                                         <b>{toLocalB(availableMobileCg)}</b> */}
+{/*                                     </p> */}
+{/*                                 </div> */}
+
+{/*                             </div> */}
+{/*                         )} */}
+{/*                     </div> */}
+{/*                 </div> */}
+
+
+
+{/*             </div> */}
 
 
 

@@ -23,7 +23,7 @@ function Users() {
         {Header: "AIRTEL CG Bundle", accessor: "airtel_cg_bundle"},
         {Header: "GLO CG Bundle", accessor: "glo_cg_bundle"},
         {Header: "9MOBILE CG Bundle", accessor: "mobile_cg_bundle"},
-        {Header: "Type", accessor: "type"},
+        {Header: "Type", accessor: "t"},
         {Header: "Suspended", accessor: "suspended"},
         {Header: "Registration_date", accessor: "created_at"},
         ]

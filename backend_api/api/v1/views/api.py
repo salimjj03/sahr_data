@@ -96,7 +96,7 @@ def data_api():
 
             if len(phone) != 11:
                 return jsonify({
-                    "status": False,
+                    "status": "error",
                     "message": "Invalid Phone number"
                 }), 400
 
@@ -104,7 +104,7 @@ def data_api():
                 code = phone[:4]
                 if channel_obj.check_network_codes(code) is False:
                     return jsonify({
-                        "status": False,
+                        "status": "error",
                         "message":  "Not an {} number".format(channel_obj.name)
                     }), 400
 
@@ -146,7 +146,7 @@ def data_api():
                 # timeout=180
                 )
             if res is None:
-                return jsonify({"status": False, "message": "Api Error"}), 502
+                return jsonify({"status": "error", "message": "Api Error"}), 502
 
             res_data = res.json()
 
@@ -223,21 +223,22 @@ def data_api():
 
             Db.db_session.commit()
             if res_data.get("response").get("status") == "failed":
-                return jsonify({"status": False, "message": res_data.get("desc")}), 501
+
+                return jsonify({"status": "error", "message": "Transaction failed"}), 501
             else:
-                return jsonify({"status": True, "message": "Data purchase was successful"}), 200
+                return jsonify({"status": "success", "message": "Data purchase was successful"}), 200
 
         except requests.Timeout:
-            return jsonify({"status": False, "message": "Request timed out after 15 seconds"}), 500
+            return jsonify({"status": "error", "message": "Request timed out after 15 seconds"}), 500
 
         except requests.ConnectionError:
-            return jsonify({"status": False, "message": "Connection Error"}), 500
+            return jsonify({"status": "error", "message": "Connection Error"}), 500
 
         except requests.JSONDecodeError:
-            return jsonify({"status": False, "message": "Invalid Number"}), 400
+            return jsonify({"status": "error", "message": "Invalid Number"}), 400
 
         except:
-            return jsonify({"status": False, "message": "Network Problem"}), 500
+            return jsonify({"status": "error", "message": "Network Problem"}), 500
 
     #SmePlug
     elif platform.api_type == 4:
@@ -253,7 +254,7 @@ def data_api():
 
             if len(phone) != 11:
                 return jsonify({
-                    "status": False,
+                    "status": "error",
                     "message": "Invalid Phone number"
                 }), 400
 
@@ -266,7 +267,7 @@ def data_api():
                     }), 400
 
             if user.balance < user_price:
-                return jsonify({"status": False, "message": "Insufficient Funds"}), 400
+                return jsonify({"status": "error", "message": "Insufficient Funds"}), 400
             else:
                 new_balance = user.balance - user_price
                 user.balance = new_balance
@@ -294,7 +295,7 @@ def data_api():
                 headers=headers,
                 )
             if res is None:
-                return jsonify({"status": False, "message": "Api Error"}), 502
+                return jsonify({"status": "error", "message": "Api Error"}), 502
 
             res_data = res.json()
 
@@ -368,18 +369,18 @@ def data_api():
 
             Db.db_session.commit()
             if res_data.get("status") is False:
-                return jsonify({"status": False, "message": res_data.get("msg")}), 501
+                return jsonify({"status": "error", "message": res_data.get("msg")}), 501
             else:
-                return jsonify({"status": True, "message": "Data purchase was successful"}), 200
+                return jsonify({"status": "success", "message": "Data purchase was successful"}), 200
 
         except requests.Timeout:
-            return jsonify({"status": False, "message": "Request timed out after 15 seconds"}), 500
+            return jsonify({"status": "error", "message": "Request timed out after 15 seconds"}), 500
 
         except requests.ConnectionError:
-            return jsonify({"status": False, "message": "Connection Error"}), 500
+            return jsonify({"status": "error", "message": "Connection Error"}), 500
 
         except requests.JSONDecodeError:
-            return jsonify({"status": False, "message": "Invalid Number"}), 400
+            return jsonify({"status": "error", "message": "Invalid Number"}), 400
 
     #Msorg
     elif platform.api_type == 3:
@@ -395,7 +396,7 @@ def data_api():
 
             if len(phone) != 11:
                 return jsonify({
-                    "status": False,
+                    "status": "error",
                     "message": "Invalid Phone number"
                 }), 400
 
@@ -403,7 +404,7 @@ def data_api():
                 code = phone[:4]
                 if channel_obj.check_network_codes(code) is False:
                     return jsonify({
-                        "status": False,
+                        "status": "error",
                         "message": "Not an {} number".format(channel_obj.name)
                     }), 400
 
@@ -449,7 +450,7 @@ def data_api():
 
             url = platform.api_url
             headers = {
-                "Authorization": "Bearer {}".format(platform.api_token),
+                "Authorization": "Token {}".format(platform.api_token),
                 "Content-Type": "application/json"
             }
             res = requests.post(url=url,
@@ -560,6 +561,7 @@ def data_api():
 
             Db.db_session.commit()
             if res.status_code != 201:
+                print(res.json())
                 return jsonify({"status": "error", "message": "Failed"}), 501
             else:
                 return jsonify({"status": "success", "message": "Data purchase was successful"}), 200
@@ -736,12 +738,12 @@ def airtime():
     :return:
     """
     if not hasattr(g, "user"):
-        return jsonify({"status": False, "message": "Unauthorized"}), 401
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
 
     platform = Db.db_session.query(Platform).filter_by(platform_id=1).first()
     if platform is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Invalid platform Id"
         }), 400
 
@@ -752,10 +754,10 @@ def airtime():
         user = Db.db_session.query(User).filter_by(user_name=user_name).with_for_update().one()
         balance = user.balance
         if balance < int(data.get("amount")):
-            return jsonify({"status": False, "message": "Insufficient Funds"}), 400
+            return jsonify({"status": "error", "message": "Insufficient Funds"}), 400
 
         if int(data.get("amount")) < 10:
-            return jsonify({"status": False, "message": "Amount is too low"}), 400
+            return jsonify({"status": "error", "message": "Amount is too low"}), 400
 
         selected_type = Db.db_session.query(AirtimeType).filter_by(name=data.get("type")).first()
         if selected_type and selected_type.disc > 0:
@@ -832,15 +834,15 @@ def airtime():
         Db.db_session.commit()
 
         if response.get("status") is True:
-            return jsonify({"status": True, "message": "Airtime purchase was successful"}), 200
+            return jsonify({"status": "success", "message": "Airtime purchase was successful"}), 200
         else:
             print(response)
-            return jsonify({"status": False, "message": response.get("response").get("message")}), 501
+            return jsonify({"status": "error", "message": response.get("response").get("message")}), 501
     except requests.Timeout:
-        return jsonify({"status": False, "message": "Request timed out after 120 seconds"}), 503
+        return jsonify({"status": "error", "message": "Request timed out after 120 seconds"}), 503
 
     except requests.ConnectionError:
-        return jsonify({"status": False, "message": "Connection Error"}), 503
+        return jsonify({"status": "error", "message": "Connection Error"}), 503
 
 
 @api_view.route("/cable", methods=["POST"], strict_slashes="False")
@@ -851,12 +853,12 @@ def cable():
     """
 
     if not hasattr(g, "user"):
-        return jsonify({"status": False, "message": "Unauthorized"}), 401
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
 
     platform = Db.db_session.query(Platform).filter_by(platform_id=1).first()
     if platform is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Error,  Invalid platform Id"
         }), 400
 
@@ -867,13 +869,13 @@ def cable():
 
         if card_number is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "card number is empty"
             }), 400
 
         if plan_id is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "plan id is empty"
             }), 400
 
@@ -885,7 +887,7 @@ def cable():
             user = Db.db_session.query(User).filter_by(user_name=user_name).with_for_update().one()
             balance = user.balance
             if balance < amount:
-                return jsonify({"status": False, "message": "Insufficient Funds"}), 400
+                return jsonify({"status": "error", "message": "Insufficient Funds"}), 400
 
             new_balance = balance - amount
             user.balance = new_balance
@@ -932,14 +934,14 @@ def cable():
             Db.db_session.commit()
 
             if response.get("status") is True:
-                return jsonify({"status": True, "message": "Cable subscription was successful"}), 200
+                return jsonify({"status": "success", "message": "Cable subscription was successful"}), 200
             else:
-                return jsonify({"status": False, "message": "Transaction failed"}), 501
+                return jsonify({"status": "error", "message": "Transaction failed"}), 501
         except requests.Timeout:
-            return jsonify({"status": False, "message": "Request timed out after 120 seconds"}), 503
+            return jsonify({"status": "error", "message": "Request timed out after 120 seconds"}), 503
 
         except requests.ConnectionError:
-            return jsonify({"status": False, "message": "Connection Error"}), 503
+            return jsonify({"status": "error", "message": "Connection Error"}), 503
 
     user_name = get_jwt_identity()
     user = Db.db_session.query(User).filter_by(user_name=user_name).first()
@@ -963,12 +965,12 @@ def cable_validation():
     """
 
     if not hasattr(g, "user"):
-        return jsonify({"status": False, "message": "Unauthorized"}), 401
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
 
     platform = Db.db_session.query(Platform).filter_by(platform_id=1).first()
     if platform is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Error,  Invalid platform Id"
         }), 400
 
@@ -979,13 +981,13 @@ def cable_validation():
 
     if card_number is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "card number is empty"
         }), 400
 
     if plan_id is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "plan id is empty"
         }), 400
 
@@ -1007,7 +1009,7 @@ def cable_validation():
                             )
     except:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Network problem"
         }), 400
     return jsonify(res.json()), 200
@@ -1021,12 +1023,12 @@ def electricity():
     """
 
     if not hasattr(g, "user"):
-        return jsonify({"status": False, "message": "Unauthorized"}), 4010
+        return jsonify({"status": "error", "message": "Unauthorized"}), 4010
 
     platform = Db.db_session.query(Platform).filter_by(platform_id=1).first()
     if platform is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Invalid platform Id"
         }), 400
 
@@ -1041,31 +1043,31 @@ def electricity():
 
         if meterNumber is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "Meter number is empty"
             })
 
         if planId is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "plan id is empty"
             })
 
         if amount is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "amount is empty"
             })
 
         if name is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "name is empty"
             })
 
         if address is None:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "address is empty"
             })
 
@@ -1074,7 +1076,7 @@ def electricity():
 
         if amount < 500:
             return jsonify({
-                "status": False,
+                "status": "error",
                 "message": "Amount is too low"
             })
 
@@ -1083,7 +1085,7 @@ def electricity():
             user = Db.db_session.query(User).filter_by(user_name=user_name).with_for_update().one()
             balance = user.balance
             if balance < amount:
-                return jsonify({"status": False, "message": "Insufficient Funds"}), 400
+                return jsonify({"status": "error", "message": "Insufficient Funds"}), 400
 
             new_balance = balance - amount
             user.balance = new_balance
@@ -1135,14 +1137,14 @@ def electricity():
             Db.db_session.commit()
 
             if response.get("status") is True:
-                return jsonify({"status": True, "message": response.get("token")}), 200
+                return jsonify({"status": "success", "message": response.get("token")}), 200
             else:
-                return jsonify({"status": False, "message": "Transaction failed"}), 501
+                return jsonify({"status": "error", "message": "Transaction failed"}), 501
         except requests.Timeout:
-            return jsonify({"status": False, "message": "Request timed out after 120 seconds"}), 503
+            return jsonify({"status": "error", "message": "Request timed out after 120 seconds"}), 503
 
         except requests.ConnectionError:
-            return jsonify({"status": False, "message": "Connection Error"}), 503
+            return jsonify({"status": "error", "message": "Connection Error"}), 503
 
 
 
@@ -1153,12 +1155,12 @@ def electricity_validation():
     """
 
     if not hasattr(g, "user"):
-        return jsonify({"status": False, "message": "Unauthorized"}), 401
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
 
     platform = Db.db_session.query(Platform).filter_by(platform_id=1).first()
     if platform is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Error,  Invalid platform Id"
         }), 400
 
@@ -1169,13 +1171,13 @@ def electricity_validation():
 
     if meterNumber is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Meter number is empty"
         })
 
     if planId is None:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "plan id is empty"
         })
 
@@ -1198,7 +1200,7 @@ def electricity_validation():
             )
     except:
         return jsonify({
-            "status": False,
+            "status": "error",
             "message": "Network problem"
         })
     return jsonify(res.json())

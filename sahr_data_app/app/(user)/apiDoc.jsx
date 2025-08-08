@@ -109,7 +109,7 @@ const TableScreen = () => {
         <>
            <TouchableOpacity
                 onPress = {  () => {
-                    const url = 'https://documenter.getpostman.com/view/42887324/2sAYk7QiZQ'; // Replace with your desired URL
+                    const url = 'https://documenter.getpostman.com/view/42887324/2sB2izFE4G'; // Replace with your desired URL
                         Linking.openURL(url)
                         .catch(err => console.error('An error occurred', err));
                     }}

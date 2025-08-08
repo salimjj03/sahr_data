@@ -69,9 +69,16 @@ const Transactions = () => {
     const onSearch = (query) => {
         setQuery(query)
         const filtered =  transactions?.filter(
-            (item) => item.t_type.toLowerCase().includes(query.toLowerCase()) ||
-            item.status.toLowerCase().includes(query.toLowerCase())
-
+            (item) => item?.t_type.toLowerCase().includes(query.toLowerCase()) ||
+            item?.details?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.t_disc?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.t_date?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.t_type?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.status?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.user_name?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.channel?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.amount?.toLowerCase().includes(query.toLowerCase()) ||
+            item?.platform?.toLowerCase().includes(query.toLowerCase())
             )
         setSearchValue(filtered)
         }

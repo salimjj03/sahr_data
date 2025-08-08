@@ -154,7 +154,7 @@ const HomePage = () => {
                    <Animated.View entering={SlideInLeft.duration(4000).delay(300)}>
                    <TouchableOpacity
                     onPress = {  () => {
-                        const url = 'https://expo.dev/artifacts/eas/ejK9AyRPXSYHgxjJemUzcG.apk'; // Replace with your desired URL
+                        const url = 'https://expo.dev/artifacts/eas/x5JbioXGgjtrSzVKTkkMyd.apk';
                             Linking.openURL(url)
                             .catch(err => console.error('An error occurred', err));
                         }}

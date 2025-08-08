@@ -42,11 +42,11 @@ function Sidebar({ setIsOpen }) {
                         <span><AiOutlineSetting /> </span> Config
                     </button>
 
-                    { JSON.parse(localStorage.getItem("data"))?.user_name == "admin@sphericalsub" && (
+
                     <button onClick={() => handlePageNavigation("/admin/analysis")} className="list-group-item list-group-item-action">
                         <span><AiTwotoneReconciliation /></span> Analysis
                     </button>
-                    )}
+
 
                     <button onClick={() => handlePageNavigation("/admin/notification")} className="list-group-item list-group-item-action">
                         <span><BsFileEarmarkTextFill /></span> Notification
@@ -57,17 +57,14 @@ function Sidebar({ setIsOpen }) {
                     <button onClick={() => handlePageNavigation("/admin/users")} className="list-group-item list-group-item-action">
                         <span><BsPeopleFill /></span> Users
                     </button>
-                     { JSON.parse(localStorage.getItem("data"))?.user_name == "admin@sphericalsub" && (
+
                     <button onClick={() => handlePageNavigation("/admin/users_funding")} className="list-group-item list-group-item-action">
                         <span><BsCashStack /></span> Users Funding
                     </button>
-                    )}
 
-                    { JSON.parse(localStorage.getItem("data"))?.user_name == "admin@sphericalsub" && (
                     <button onClick={() => handlePageNavigation("/admin/activity_log")} className="list-group-item list-group-item-action">
                         <span><BsCashStack /></span> Activity Log
                     </button>
-                    )}
 
                     <div onClick={() => toggleItem("api")} className="list-group-item list-group-item-action" role="button" aria-expanded={isOpen}>
                         <div className="d-flex justify-content-between align-items-center">
